@@ -1,0 +1,128 @@
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: #f5f7fa;
+}
+
+/* Left side image */
+.imageContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+}
+
+.image {
+  width: 90%;              /* bigger than before */
+  max-width: 500px;        /* allow a bit larger image */
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.75rem;
+
+  /* ✨ Floating animation */
+  animation: float 2s ease-in-out infinite alternate;
+}
+
+/* Right side form */
+.formContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;  /* ✅ unchanged, so form looks the same */
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.inputGroup label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.inputGroup input {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.inputGroup input:focus {
+  border-color: #2575fc;
+  outline: none;
+}
+
+.button {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #2575fc;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.button:hover {
+  background: #1a5bcc;
+}
+
+/* 📱 Small screens */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .imageContainer {
+    height: 40vh; /* little taller for bigger image */
+  }
+
+  .image {
+    width: 75%;          /* slightly bigger on mobile */
+    max-width: 320px;
+  }
+
+  .formContainer {
+    height: auto;
+    padding: 1.5rem;
+  }
+
+  .form {
+    max-width: 100%;
+  }
+}
+
+/* ✨ Floating animation keyframes */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-15px);
+  }
+}
